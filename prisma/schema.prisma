@@ -1,0 +1,74 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Video {
+  id          String   @id @default(cuid())
+  name        String
+  fileName    String
+  filePath    String
+  thumbnail   String?
+  duration    Float?
+  uploadedAt  DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  analysis    Analysis?
+  
+  @@map("videos")
+}
+
+model Analysis {
+  id              String   @id @default(cuid())
+  videoId         String   @unique
+  video           Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  
+  // Store pose data as JSON
+  poseData        String   // JSON array of frames with pose landmarks
+  
+  // Calculated metrics
+  cadence         Float?
+  avgStrideLength Float?
+  footStrikeType  String?  // "forefoot", "midfoot", "heel"
+  
+  // Additional metrics stored as JSON for flexibility
+  metricsData     String?  // JSON object with detailed metrics per frame
+  
+  analyzedAt      DateTime @default(now())
+  
+  suggestions     Suggestion[]
+  
+  @@map("analyses")
+}
+
+model Suggestion {
+  id          String   @id @default(cuid())
+  analysisId  String
+  analysis    Analysis @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  
+  category    String   // "posture", "cadence", "stride", "footstrike", etc.
+  title       String
+  description String
+  priority    String   // "high", "medium", "low"
+  
+  createdAt   DateTime @default(now())
+  
+  @@map("suggestions")
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  videoId   String
+  role      String   // "user" or "assistant"
+  content   String
+  createdAt DateTime @default(now())
+  
+  @@map("chat_messages")
+}
