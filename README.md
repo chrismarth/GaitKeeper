@@ -5,7 +5,9 @@ AI-powered running gait analysis application built with Next.js, TensorFlow.js, 
 > **⚠️ EXPERIMENTAL SOFTWARE DISCLAIMER**  
 > This is experimental software under active development and is provided "as-is" without warranty of any kind. It is **not production-ready** and should be used for research, educational, or experimental purposes only. Do not rely on this software for medical decisions or professional gait analysis. Always consult qualified healthcare professionals for medical advice.
 
-<video src="https://github.com/user-attachments/assets/a98dbd09-58d4-41bb-b7a0-50f13150baa2" width="600" controls></video>
+<div align="center">
+  <video src="https://github.com/user-attachments/assets/a98dbd09-58d4-41bb-b7a0-50f13150baa2" width="600" controls></video>
+</div>
 
 ## Features
 
